@@ -93,6 +93,22 @@ podman run -d -p 8080:80 greek-math-symbols
 - Edit and refresh the browser to see changes
 - All work must stay inside this project directory (see AGENTS.md)
 
+### Containerfile
+
+A `Containerfile` is available in the project root for Podman-based builds. It uses a multi-stage build with nginx to serve the static HTML file:
+
+```bash
+# Build the image
+podman build -t greek-math-symbols .
+
+# Run the container (serves on localhost:8080)
+podman run -d -p 8080:80 greek-math-symbols
+
+# Visit: http://localhost:8080
+```
+
+See the `Containerfile` at the project root for the full definition.
+
 ---
 
 ## How to Use the Website
