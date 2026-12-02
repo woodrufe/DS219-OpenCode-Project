@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greek & Math Symbol Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Garamond&family=Merriweather&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --bg-secondary: #f0e8e0;
+      --fg: #2d2a25;
+      --muted: #6b6760;
+      --accent: #8b5a2b;
+      --accent-light: #a87542;
+      --success: #3a5a3c;
+      --card: #ffffff;
+      --border: #d0c8c0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Merriweather', serif;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Academic header */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Input section */
+    .input-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-section h2 {
+      font-family: 'Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Typing input */
+    .typing-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .typing-group input {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--fg);
+      transition: border-color 0.2s;
+    }
+
+    .typing-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .typing-group input:disabled {
+      background: var(--bg-secondary);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Drawing canvas */
+    .drawing-group {
+      margin-top: 1.5rem;
+    }
+
+    .drawing-group canvas {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+    }
+
+    .drawing-instructions {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Result display */
+    .result-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: none;
+    }
+
+    .result-section.visible {
+      display: block;
+    }
+
+    .result-section.visible + .no-result {
+      display: none;
+    }
+
+    .no-result {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .symbol-display {
+      font-size: 3rem;
+      font-family: 'Garamond', serif;
+      margin: 1rem 0;
+      text-align: center;
+      min-height: 3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .symbol-display .unicode {
+      font-size: 4rem;
+      margin-right: 0.5rem;
+    }
+
+    .symbol-display .latex {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-family: 'Merriweather', serif;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .button:hover {
+      background: var(--accent-light);
+    }
+
+    .button.copy {
+      background: var(--success);
+    }
+
+    .button.copy:hover {
+      background: #2d4a2f;
+    }
+
+    /* Stats symbols badge */
+    .stats-badge {
+      font-size: 0.7rem;
+      background: var(--success);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* History section */
+    .history-section {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .history-section h3 {
+      font-family: 'Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .history-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.75rem;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--bg);
+    }
+
+    .history-item.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Greek & Math Symbol Library</h1>
+    <p>For statistics and data science students</p>
+  </header>
+
+  <div class="container">
+    <div class="input-section">
+      <h2>Find Your Symbol</h2>
+
+      <div class="typing-group">
+        <div>
+          <label style="display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem;">Type the name:</label>
+          <input type="text" id="symbol-name" placeholder="alpha, mu, pi, sum, integral...">
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem;">Or draw it:</label>
+          <div class="drawing-group">
+            <canvas id="drawing-canvas" width="200" height="200"></canvas>
+            <div class="drawing-instructions">Draw with mouse or finger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section" id="result-section">
+      <div class="symbol-display" id="symbol-display">
+        <span class="unicode" id="unicode-output">α</span>
+        <span class="latex" id="latex-output">\alpha</span>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <a href="#" class="button copy" id="copy-unicode" title="Copy Unicode">📋 Copy Unicode</a>
+        <a href="#" class="button copy" id="copy-latex" title="Copy LaTeX">📋 Copy LaTeX</a>
+      </div>
+    </div>
+
+    <div class="no-result" id="no-result">
+      No symbol found. Try typing a name or drawing differently.
+    </div>
+
+    <div class="history-section" id="history-section" style="display: none;">
+      <h3>Recently Used</h3>
+      <div class="history-list" id="history-list">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // Symbol Database: Unicode + LaTeX codes
+    // ============================================
+    // Expanded set: Greek letters (lower + upper) + common math symbols used in stats/data science
+    // Each entry: { name, unicode, latex, description, category }
+    // ============================================
+    const symbolDatabase = {
+      // Greek letters - lowercase
+      alpha: { unicode: 'α', latex: '\\alpha', description: 'alpha', category: 'greek' },
+      beta: { unicode: 'β', latex: '\\beta', description: 'beta', category: 'greek' },
+      gamma: { unicode: 'γ', latex: '\\gamma', description: 'gamma', category: 'greek' },
+      delta: { unicode: 'δ', latex: '\\delta', description: 'delta', category: 'greek' },
+      epsilon: { unicode: 'ε', latex: '\\epsilon', description: 'epsilon', category: 'greek' },
+      zeta: { unicode: 'ζ', latex: '\\zeta', description: 'zeta', category: 'greek' },
+      eta: { unicode: 'η', latex: '\\eta', description: 'eta', category: 'greek' },
+      theta: { unicode: 'θ', latex: '\\theta', description: 'theta', category: 'greek' },
+      thetaFinal: { unicode: 'ϑ', latex: '\\vartheta', description: 'theta final', category: 'greek' },
+      iota: { unicode: 'ι', latex: '\\iota', description: 'iota', category: 'greek' },
+      kappa: { unicode: 'κ', latex: '\\kappa', description: 'kappa', category: 'greek' },
+      lambda: { unicode: 'λ', latex: '\\lambda', description: 'lambda', category: 'greek' },
+      mu: { unicode: 'μ', latex: '\\mu', description: 'mu (mean)', category: 'greek' },
+      nu: { unicode: 'ν', latex: '\\nu', description: 'nu', category: 'greek' },
+      xi: { unicode: 'ξ', latex: '\\xi', description: 'xi', category: 'greek' },
+      omicron: { unicode: 'ο', latex: '\\omicron', description: 'omicron', category: 'greek' },
+      pi: { unicode: 'π', latex: '\\pi', description: 'pi (product/perimeter)', category: 'greek' },
+      piFinal: { unicode: 'ϖ', latex: '\\varpi', description: 'pi final', category: 'greek' },
+      rho: { unicode: 'ρ', latex: '\\rho', description: 'rho', category: 'greek' },
+      rhoFinal: { unicode: 'ϱ', latex: '\\varrho', description: 'rho final', category: 'greek' },
+      sigma: { unicode: 'σ', latex: '\\sigma', description: 'sigma (sum)', category: 'greek' },
+      sigmaFinal: { unicode: 'ς', latex: '\\varsigma', description: 'sigma final', category: 'greek' },
+      tau: { unicode: 'τ', latex: '\\tau', description: 'tau', category: 'greek' },
+      upsilon: { unicode: 'υ', latex: '\\upsilon', description: 'upsilon', category: 'greek' },
+      phi: { unicode: 'φ', latex: '\\phi', description: 'phi', category: 'greek' },
+      phiFinal: { unicode: 'ϕ', latex: '\\varphi', description: 'phi final', category: 'greek' },
+      chi: { unicode: 'χ', latex: '\\chi', description: 'chi', category: 'greek' },
+      psi: { unicode: 'ψ', latex: '\\psi', description: 'psi', category: 'greek' },
+      omega: { unicode: 'ω', latex: '\\omega', description: 'omega', category: 'greek' },
+      omegaFinal: { unicode: 'Ω', latex: '\\omega', description: 'omega double-struck', category: 'greek' },
+
+      // Greek letters - uppercase
+      Alpha: { unicode: 'Α', latex: '\\Alpha', description: 'Alpha', category: 'greek' },
+      Beta: { unicode: 'Β', latex: '\\Beta', description: 'Beta', category: 'greek' },
+      Gamma: { unicode: 'Γ', latex: '\\Gamma', description: 'Gamma', category: 'greek' },
+      Delta: { unicode: 'Δ', latex: '\\Delta', description: 'Delta', category: 'greek' },
+      Epsilon: { unicode: 'Ε', latex: '\\Epsilon', description: 'Epsilon', category: 'greek' },
+      Zeta: { unicode: 'Ζ', latex: '\\Zeta', description: 'Zeta', category: 'greek' },
+      Eta: { unicode: 'Η', latex: '\\Eta', description: 'Eta', category: 'greek' },
+      Theta: { unicode: 'Θ', latex: '\\Theta', description: 'Theta', category: 'greek' },
+      Iota: { unicode: 'Ι', latex: '\\Iota', description: 'Iota', category: 'greek' },
+      Kappa: { unicode: 'Κ', latex: '\\Kappa', description: 'Kappa', category: 'greek' },
+      Lambda: { unicode: 'Λ', latex: '\\Lambda', description: 'Lambda', category: 'greek' },
+      Mu: { unicode: 'Μ', latex: '\\Mu', description: 'Mu', category: 'greek' },
+      Nu: { unicode: 'Ν', latex: '\\Nu', description: 'Nu', category: 'greek' },
+      Xi: { unicode: 'Ξ', latex: '\\Xi', description: 'Xi', category: 'greek' },
+      Omicron: { unicode: 'Ο', latex: '\\Omicron', description: 'Omicron', category: 'greek' },
+      Pi: { unicode: 'Π', latex: '\\Pi', description: 'Pi', category: 'greek' },
+      Rho: { unicode: 'Ρ', latex: '\\Rho', description: 'Rho', category: 'greek' },
+      Sigma: { unicode: 'Σ', latex: '\\Sigma', description: 'Sigma', category: 'greek' },
+      Tau: { unicode: 'Τ', latex: '\\Tau', description: 'Tau', category: 'greek' },
+      Upsilon: { unicode: 'Υ', latex: '\\Upsilon', description: 'Upsilon', category: 'greek' },
+      Phi: { unicode: 'Φ', latex: '\\Phi', description: 'Phi', category: 'greek' },
+      Chi: { unicode: 'Χ', latex: '\\Chi', description: 'Chi', category: 'greek' },
+      Psi: { unicode: 'Ψ', latex: '\\Psi', description: 'Psi', category: 'greek' },
+      Omega: { unicode: 'Ω', latex: '\\Omega', description: 'Omega', category: 'greek' },
+
+      // Common math symbols for statistics/data science
+      sum: { unicode: '∑', latex: '\\sum', description: 'summation', category: 'stats' },
+      prod: { unicode: '∏', latex: '\\prod', description: 'product', category: 'stats' },
+      integral: { unicode: '∫', latex: '\\int', description: 'integral', category: 'stats' },
+      partial: { unicode: '∂', latex: '\\partial', description: 'partial derivative', category: 'stats' },
+      nabla: { unicode: '∇', latex: '\\nabla', description: 'nabla / gradient', category: 'stats' },
+      infinity: { unicode: '∞', latex: '\\infty', description: 'infinity', category: 'general' },
+      angle: { unicode: '∠', latex: '\\angle', description: 'angle', category: 'general' },
+      triangle: { unicode: '△', latex: '\\triangle', description: 'triangle', category: 'general' },
+      perpendicular: { unicode: '⟂', latex: '\\perp', description: 'perpendicular', category: 'general' },
+      parallel: { unicode: '∥', latex: '\\parallel', description: 'parallel', category: 'general' },
+      exists: { unicode: '∃', latex: '\\exists', description: 'there exists', category: 'logic' },
+      forall: { unicode: '∀', latex: '\\forall', description: 'for all', category: 'logic' },
+      negate: { unicode: '¬', latex: '\\neg', description: 'negation', category: 'logic' },
+      and: { unicode: '∧', latex: '\\land', description: 'logical and', category: 'logic' },
+      or: { unicode: '∨', latex: '\\lor', description: 'logical or', category: 'logic' },
+      implies: { unicode: '⇒', latex: '\\Rightarrow', description: 'implies', category: 'logic' },
+      iff: { unicode: '⇔', latex: '\\Leftrightarrow', description: 'if and only if', category: 'logic' },
+      empty: { unicode: '∅', latex: '\\emptyset', description: 'empty set', category: 'sets' },
+      element: { unicode: '∈', latex: '\\in', description: 'element of', category: 'sets' },
+      notElement: { unicode: '∉', latex: '\\notin', description: 'not element of', category: 'sets' },
+      subset: { unicode: '⊂', latex: '\\subset', description: 'subset of', category: 'sets' },
+      superset: { unicode: '⊃', latex: '\\supset', description: 'superset of', category: 'sets' },
+      subsetEq: { unicode: '⊆', latex: '\\subseteq', description: 'subset or equal', category: 'sets' },
+      supersetEq: { unicode: '⊇', latex: '\\supseteq', description: 'superset or equal', category: 'sets' },
+      union: { unicode: '∪', latex: '\\cup', description: 'union', category: 'sets' },
+      intersect: { unicode: '∩', latex: '\\cap', description: 'intersection', category: 'sets' },
+      nabla2: { unicode: '∆', latex: '\\Delta', description: 'Laplacian', category: 'stats' },
+
+      // Common statistical symbols
+      alphaSym: { unicode: 'α', latex: '\\alpha', description: 'significance level', category: 'stats' },
+      betaSym: { unicode: 'β', latex: '\\beta', description: 'type II error', category: 'stats' },
+      mu: { unicode: 'μ', latex: '\\mu', description: 'population mean', category: 'stats' },
+      sigma: { unicode: 'σ', latex: '\\sigma', description: 'population std dev', category: 'stats' },
+      barX: { unicode: 'ŌŁ', latex: '\\bar{x}', description: 'sample mean', category: 'stats' },
+      s: { unicode: 's', latex: '\\sigma', description: 'sample std dev', category: 'stats' },
+      rhoCorr: { unicode: 'ρ', latex: '\\rho', description: 'correlation coefficient', category: 'stats' },
+      pValue: { unicode: 'p', latex: '\\ p-value', description: 'p-value', category: 'stats' },
+      confidence: { unicode: 'C', latex: '\\Confidence', description: 'confidence level', category: 'stats' },
+
+      // Additional math symbols
+      radical: { unicode: '√', latex: '\\sqrt', description: 'square root', category: 'general' },
+      because: { unicode: '∵', latex: '\\because', description: 'because', category: 'logic' },
+      therefor: { unicode: '∴', latex: '\\therefore', description: 'therefore', category: 'logic' },
+      dd: { unicode: '∂', latex: '\\mathrm{d}', description: 'differential d', category: 'calc' },
+      real: { unicode: 'ℝ', latex: '\\mathbb{R}', description: 'real numbers', category: 'general' },
+      complex: { unicode: 'ℂ', latex: '\\mathbb{C}', description: 'complex numbers', category: 'general' },
+      arrowRight: { unicode: '→', latex: '\\rightarrow', description: 'right arrow', category: 'general' },
+      arrowLeft: { unicode: '←', latex: '\\leftarrow', description: 'left arrow', category: 'general' },
+      arrowUp: { unicode: '↑', latex: '\\uparrow', description: 'up arrow', category: 'general' },
+      arrowDown: { unicode: '↓', latex: '\\downarrow', description: 'down arrow', category: 'general' },
+    };
+
+    // ============================================
+    // State Management
+    // ============================================
+    const state = {
+      history: JSON.parse(localStorage.getItem('symbol-history') || '[]'),
+      init() {
+        // Load history from localStorage
+        const stored = localStorage.getItem('symbol-history');
+        if (stored) {
+          this.history = JSON.parse(stored);
+        }
+        // Keep only last 20
+        if (this.history.length > 20) {
+          this.history = this.history.slice(-20);
+        }
+        this.saveHistory();
+      },
+      saveHistory() {
+        localStorage.setItem('symbol-history', JSON.stringify(this.history));
+        this.renderHistory();
+      },
+      addToHistory(key) {
+        // Remove if already exists (to move to end)
+        this.history = this.history.filter(k => k !== key);
+        this.history.push(key);
+        // Keep last 20
+        if (this.history.length > 20) {
+          this.history = this.history.slice(-20);
+        }
+        this.saveHistory();
+      },
+      renderHistory() {
+        const list = document.getElementById('history-list');
+        if (!list) return;
+        list.innerHTML = '';
+        this.history.forEach(key => {
+          const entry = symbolDatabase[key];
+          if (!entry) return;
+          const li = document.createElement('div');
+          li.className = 'history-item';
+          li.textContent = entry.name;
+          li.dataset.key = key;
+          li.addEventListener('click', () => this.selectSymbol(key));
+          list.appendChild(li);
+        });
+      }
+    };
+
+    // ============================================
+    // DOM Elements
+    // ============================================
+    const dom = {
+      symbolNameInput: document.getElementById('symbol-name'),
+      drawingCanvas: document.getElementById('drawing-canvas'),
+      drawingCtx: null, // initialized later
+      resultSection: document.getElementById('result-section'),
+      symbolDisplay: document.getElementById('symbol-display'),
+      unicodeOutput: document.getElementById('unicode-output'),
+      latexOutput: document.getElementById('latex-output'),
+      copyUnicodeBtn: document.getElementById('copy-unicode'),
+      copyLatexBtn: document.getElementById('copy-latex'),
+      noResult: document.getElementById('no-result'),
+      historySection: document.getElementById('history-section'),
+      historyList: document.getElementById('history-list')
+    };
+
+    // ============================================
+    // Initialize Canvas
+    // ============================================
+    function initCanvas() {
+      dom.drawingCtx = dom.drawingCanvas.getContext('2d');
+      const canvas = dom.drawingCanvas;
+
+      // Set canvas dimensions with device pixel ratio
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = 200 * dpr;
+      canvas.height = 200 * dpr;
+      canvas.style.width = '200px';
+      canvas.style.height = '200px';
+
+      // Scale coordinate system
+      dom.drawingCtx.scale(dpr, dpr);
+
+      // Clear canvas
+      dom.drawingCtx.fillStyle = '#fff';
+      dom.drawingCtx.fillRect(0, 0, 200, 200);
+
+      // Drawing state
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+      let paths = []; // array of {x, y, pressure, timestamp}
+
+      // Start drawing
+      canvas.addEventListener('mousedown', startDrawing);
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        startDrawing({
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+      }, { passive: false });
+
+      // Draw
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        draw({
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+      }, { passive: false });
+
+      // Stop drawing
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseleave', stopDrawing);
+      canvas.addEventListener('touchend', stopDrawing);
+
+      function startDrawing(e) {
+        isDrawing = true;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left - 100; // center offset
+        const y = e.clientY - rect.top - 100; // center offset
+        lastX = x;
+        lastY = y;
+        paths = [];
+        paths.push({ x, y, timestamp: Date.now() });
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left - 100;
+        const y = e.clientY - rect.top - 100;
+
+        dom.drawingCtx.beginPath();
+        dom.drawingCtx.moveTo(lastX, lastY);
+        dom.drawingCtx.lineTo(x, y);
+        dom.drawingCtx.strokeStyle = '#8b5a2b';
+        dom.drawingCtx.lineWidth = 3;
+        dom.drawingCtx.lineCap = 'round';
+        dom.drawingCtx.stroke();
+
+        lastX = x;
+        lastY = y;
+        paths.push({ x, y, timestamp: Date.now() });
+      }
+
+      function stopDrawing() {
+        isDrawing = false;
+        // We have the path data now - run recognition
+        if (paths.length > 0) {
+          runRecognition(paths);
+        }
+      }
+    }
+
+    // ============================================
+    // Path Normalization & Recognition
+    // ============================================
+    /**
+     * Normalize a path: translate to origin, scale to unit bounding box,
+     * simplify by removing collinear points
+     * @param {Array} points - [{x, y}] path points
+     * @returns {Array} normalized points
+     */
+    function normalizePath(points) {
+      if (points.length < 2) return points;
+
+      // Find bounding box
+      let minX = points[0].x, maxX = points[0].x;
+      let minY = points[0].y, maxY = points[0].y;
+      for (let i = 1; i < points.length; i++) {
+        const p = points[i];
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const width = maxX - minX || 1;
+      const height = maxY - minY || 1;
+
+      // Translate to origin and scale
+      const normalized = points.map(p => ({
+        x: (p.x - minX) / width,
+        y: (p.y - minY) / height
+      }));
+
+      // Simplify: remove points that don't change the direction significantly
+      // Use Douglas-Peucker-like simplification
+      const simplified = simplifyPath(normalized);
+
+      return simplified;
+    }
+
+    /**
+     * Simplify path using distance threshold
+     */
+    function simplifyPath(points, threshold = 0.05) {
+      if (points.length <= 2) return points;
+
+      const result = [points[0]];
+      let lastKept = 0;
+
+      for (let i = 1; i < points.length - 1; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const next = points[i + 1];
+
+        // Calculate area of triangle (prev, curr, next)
+        const area = Math.abs(
+          (curr.x - prev.x) * (next.y - prev.y) -
+          (curr.y - prev.y) * (next.x - prev.x)
+        ) / 2;
+
+        if (area > threshold) {
+          result.push(curr);
+          lastKept = i;
+        }
+      }
+
+      result.push(points[points.length - 1]);
+      return result;
+    }
+
+    /**
+     * Compare two normalized paths using point-to-point distance
+     * @param {Array} pathA - normalized points
+     * @param {Array} pathB - normalized points
+     * @returns {number} similarity score (0 = identical, 1 = very different)
+     */
+    function comparePaths(pathA, pathB) {
+      if (pathA.length === 0 || pathB.length === 0) return 1;
+
+      // If lengths differ significantly, return high difference
+      const lengthDiff = Math.abs(pathA.length - pathB.length);
+      if (lengthDiff > 3) {
+        // Try to match by taking subset
+        return 0.8; // moderately different
+      }
+
+      // Pad the shorter path
+      const maxLen = Math.max(pathA.length, pathB.length);
+      let totalDist = 0;
+
+      for (let i = 0; i < maxLen; i++) {
+        const pA = pathA[i % pathA.length];
+        const pB = pathB[i % pathB.length];
+        const dx = pA.x - pB.x;
+        const dy = pA.y - pB.y;
+        totalDist += Math.sqrt(dx * dx + dy * dy);
+      }
+
+      // Average distance per point
+      const avgDist = totalDist / maxLen;
+      // Convert to similarity: 0 = perfect, 1 = completely different
+      // A distance > 0.3 is quite different for normalized coords
+      return Math.min(avgDist * 2, 1);
+    }
+
+    /**
+     * Run recognition against the symbol database
+     */
+    function runRecognition(drawnPoints) {
+      const normalized = normalizePath(drawnPoints);
+      let bestMatch = null;
+      let bestScore = 1; // 0 = perfect, 1 = no match
+
+      // Try typing first if name given
+      const nameInput = dom.symbolNameInput.value.trim().toLowerCase();
+      if (nameInput && symbolDatabase[nameInput]) {
+        selectSymbol(nameInput);
+        return;
+      }
+
+      // Compare against all symbol path templates
+      for (const [key, info] of Object.entries(symbolDatabase)) {
+        // Get template path data
+        const templatePath = getTemplatePath(key);
+        if (!templatePath) continue;
+
+        const score = comparePaths(normalized, templatePath);
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestMatch = { key, info, score };
+        }
+      }
+
+      // Threshold: must be reasonably similar (score < 0.45)
+      if (bestMatch && bestMatch.score < 0.45) {
+        selectSymbol(bestMatch.key);
+      } else {
+        showNoResult();
+      }
+    }
+
+    /**
+     * Get template path data for a symbol key
+     * Returns normalized path points for comparison
+     */
+    function getTemplatePath(key) {
+      // Create SVG path for the symbol and extract points
+      // We use embedded SVG path data
+      const templates = {
+        // Greek letters stored as normalized path data
+        alpha: 'M1.5,3.5 C1.8,2.5 2.5,1.5 3.5,1.5 C4.2,1.5 4.8,2.2 4.8,3.5 C4.8,4.8 4.2,5.5 3.5,5.5 C2.8,5.5 2.2,4.8 1.8,4.0 C1.5,3.8 1.5,3.5 1.5,3.5 Z',
+        beta: 'M1.5,3.5 L4.5,1.5 L6.5,3.5 L4.5,5.5 L1.5,3.5 Z',
+        gamma: 'M1.5,5.5 C2.0,5.0 2.8,4.5 3.5,4.0 C4.2,3.5 4.8,2.8 4.8,1.8 C4.8,0.8 4.2,0.2 3.5,0.2 C2.8,0.2 2.2,0.8 1.8,1.5 C1.5,2.2 1.5,3.5 1.5,5.5 Z',
+        delta: 'M1.5,1.5 L1.5,4.5 L4.5,4.5 L4.5,1.5 L1.5,1.5 Z',
+        epsilon: 'M1.5,5.0 C2.5,5.0 3.5,4.0 3.5,2.5 C3.5,1.0 2.5,0.5 1.5,0.5 C0.5,0.5 0.0,1.0 0.0,2.5 C0.0,4.0 0.5,5.0 1.5,5.0 Z',
+        zeta: 'M1.0,3.5 L3.5,1.5 L6.0,3.5 L4.5,5.0 L1.0,3.5 Z',
+        eta: 'M1.5,1.0 L1.5,4.5 L4.5,4.5 L4.5,1.0 L1.5,1.0 Z',
+        theta: 'M1.5,1.0 C2.5,1.0 3.5,1.8 3.5,2.8 C3.5,3.8 2.5,4.5 1.5,4.5 C0.5,4.5 0.0,3.8 0.0,2.8 C0.0,1.8 0.5,1.0 1.5,1.0 Z',
+        iota: 'M1.5,1.0 L1.5,5.0 Z',
+        kappa: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.5,5.0 4.5,5.5 C3.5,6.0 2.5,6.0 1.5,5.5 C0.5,5.2 0.0,4.5 0.0,3.5 Z',
+        lambda: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z',
+        mu: 'M1.5,2.5 C2.0,2.5 2.5,2.5 3.0,3.0 C3.5,3.5 3.5,4.5 3.0,4.5 C2.5,4.5 2.0,4.0 1.5,3.5 Z',
+        nu: 'M1.5,3.5 L4.5,1.5 L7.5,3.5 L4.5,5.5 L1.5,3.5 Z',
+        xi: 'M1.5,1.0 L4.5,1.5 L6.5,3.5 L4.5,5.5 L1.5,5.5 L1.0,4.0 Z',
+        pi: 'M1.5,3.5 C2.5,3.5 3.5,2.5 3.5,1.5 C3.5,0.5 2.5,-0.5 1.5,-0.5 C0.5,-0.5 0.0,0.5 0.0,1.5 C0.0,2.5 0.5,3.5 1.5,3.5 Z',
+        rho: 'M1.5,3.0 C2.5,3.0 3.5,2.5 4.0,1.5 C4.5,0.5 3.5,-0.5 2.5,-0.5 C1.5,-0.5 1.0,0.5 1.0,1.5 C1.0,2.5 1.5,3.0 1.5,3.0 Z',
+        sigma: 'M1.5,1.5 L1.5,4.5 L3.5,4.5 L3.5,2.5 C3.0,2.0 2.5,1.5 2.0,1.5 C1.8,1.5 1.5,2.0 1.5,2.5 Z',
+        tau: 'M1.5,1.0 L1.5,5.0 L4.5,5.0 L4.5,1.0 Z',
+        upsilon: 'M1.5,1.0 L1.5,3.0 M1.5,3.0 L4.5,3.0 M4.5,3.0 L4.5,5.0',
+        phi: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.0,4.5 4.0,5.0 C3.0,5.5 2.0,5.5 1.5,5.0 C1.0,4.8 0.8,4.2 1.5,3.5 Z',
+        chi: 'M1.5,1.0 L4.5,1.0 L6.0,2.5 L4.5,4.0 L1.5,4.0 L1.0,2.5 Z',
+        psi: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.5,5.0 4.5,5.5 C3.5,6.0 2.5,6.0 1.5,5.5 C0.5,5.5 0.0,5.0 0.0,4.0 Z',
+        omega: 'M1.5,1.0 C2.5,1.0 3.5,1.5 4.5,2.0 C5.5,3.0 6.0,4.0 6.0,5.5 C6.0,7.0 4.5,7.0 3.0,6.5 C1.5,6.0 0.0,5.5 0.0,4.5 C0.0,3.5 1.0,2.5 2.0,1.5 C3.0,0.5 4.5,0.5 5.5,1.5 Z',
+
+        // Uppercase Greek
+        Alpha: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z',
+        Beta: 'M1.5,1.0 L3.5,1.0 L3.5,3.0 L5.0,3.0 L5.0,5.0 L3.5,5.0 L3.5,3.5 L1.5,3.5 L1.5,5.0 Z',
+        Gamma: 'M1.0,1.0 C2.0,1.0 3.0,1.5 4.0,2.0 C5.0,2.5 5.0,5.0 4.0,5.5 C4.0,6.0 3.0,6.0 2.0,5.5 Z',
+        Delta: 'M1.0,1.0 L1.0,5.0 L5.0,5.0 L5.0,1.0 Z',
+        Epsilon: 'M1.5,1.0 L1.5,5.0 L4.5,5.0 L4.5,3.0 C3.5,3.0 2.5,3.0 1.5,3.0 Z',
+        Zeta: 'M1.0,1.0 L3.5,1.0 L6.0,3.0 L4.5,5.0 L1.0,3.0 Z',
+        Eta: 'M1.5,1.0 L1.5,5.0 L4.5,5.0 L4.5,1.0 Z',
+        Theta: 'M1.5,1.0 C2.5,1.0 3.5,1.5 3.5,2.5 C3.5,3.5 2.5,4.5 1.5,4.5 C0.5,4.5 0.0,3.8 0.0,2.8 C0.0,1.8 0.5,1.0 1.5,1.0 Z',
+        Iota: 'M1.5,1.0 L1.5,5.0 Z',
+        Kappa: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.5,5.0 4.5,5.5 C3.5,6.0 2.5,6.0 1.5,5.5 Z',
+        Lambda: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z',
+        Mu: 'M1.5,2.0 C2.0,2.0 2.5,2.0 3.0,3.0 C3.5,3.5 3.5,4.5 3.0,4.5 C2.5,4.5 2.0,4.0 1.5,4.0 Z',
+        Nu: 'M1.5,1.0 L4.5,1.0 L7.5,3.0 L4.5,5.0 L1.5,5.0 Z',
+        Xi: 'M1.5,1.0 L4.5,1.5 L6.5,3.5 L4.5,5.5 L1.5,5.5 L1.0,4.5 Z',
+        Omicron: 'M1.5,1.5 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.5,4.5 4.5,5.5 C3.5,6.5 2.5,6.5 1.5,5.5 Z',
+        Pi: 'M1.5,3.5 C2.5,3.5 3.5,2.5 3.5,1.5 C3.5,0.5 2.5,-0.5 1.5,-0.5 C0.5,-0.5 0.0,0.5 0.0,1.5 C0.0,2.5 0.5,3.5 1.5,3.5 Z',
+        Rho: 'M1.5,3.0 C2.5,3.0 3.5,2.5 4.0,1.5 C4.5,0.5 3.5,-0.5 2.5,-0.5 C1.5,-0.5 1.0,0.5 1.0,1.5 C1.0,2.5 1.5,3.0 1.5,3.0 Z',
+        Sigma: 'M1.5,1.5 L1.5,4.5 L3.5,4.5 L3.5,2.5 C3.0,2.0 2.5,1.5 2.0,1.5 C1.8,1.5 1.5,2.0 1.5,2.5 Z',
+        Tau: 'M1.5,1.0 L1.5,5.0 L4.5,5.0 L4.5,1.0 Z',
+        Upsilon: 'M1.5,1.0 L1.5,5.0 M1.5,3.0 L4.5,3.0 M4.5,3.0 L4.5,5.0',
+        Phi: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.0,4.5 4.0,5.0 C3.0,5.5 2.0,5.5 1.5,5.0 Z',
+        Chi: 'M1.5,1.0 L4.5,1.0 L6.0,2.5 L4.5,4.0 L1.5,4.0 L1.0,2.5 Z',
+        Psi: 'M1.5,1.0 C2.5,1.5 3.5,1.5 4.5,2.5 C5.5,3.5 5.5,5.0 4.5,5.5 C3.5,6.0 2.5,6.0 1.5,5.5 Z',
+        Omega: 'M1.5,1.0 C2.5,1.0 3.5,1.5 4.5,2.0 C5.5,3.0 6.0,4.0 6.0,5.5 C6.0,7.0 4.5,7.0 3.0,6.5 C1.5,6.0 0.0,5.5 0.0,4.5 C0.0,3.5 1.0,2.5 2.0,1.5 C3.0,0.5 4.5,0.5 5.5,1.5 Z',
+
+        // Stats/math symbols
+        sum: 'M1.0,5.5 L1.5,5.5 L4.5,2.5 L7.5,5.5 L8.0,5.5 L8.0,0.5 M1.0,0.5 L8.0,0.5',
+        integral: 'M0.5,1.0 C1.5,0.5 3.0,2.0 3.5,3.5 C3.5,4.5 3.0,5.5 2.0,5.5 C1.0,5.5 0.5,4.5 0.5,3.5 C0.5,2.5 1.0,1.5 0.5,1.0 Z',
+        partial: 'M1.5,5.0 L2.5,4.0 L3.5,5.0',
+        infinity: 'M4.0,0.5 C4.0,2.5 5.5,2.5 5.5,4.5 C5.5,5.5 4.0,5.5 C2.5,5.5 1.0,5.0 1.0,4.5 C1.0,2.5 1.5,0.5 4.0,0.5 Z',
+        radical: 'M1.0,5.0 C2.0,4.5 3.0,4.5 4.0,5.0 C4.5,5.0 5.0,4.5 5.0,3.5 C5.0,2.5 4.5,1.5 3.5,1.0 C2.5,0.5 2.0,0.5 1.5,0.5 C1.0,0.5 1.0,1.0 1.0,2.0 Z',
+        exists: 'M1.0,1.0 L5.0,1.0 L5.0,3.0 L1.0,3.0 Z',
+        forall: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z',
+        negate: 'M1.5,1.0 L1.5,5.0',
+        and: 'M1.0,3.0 L3.0,1.0 L5.0,3.0 L3.0,5.0 Z',
+        or: 'M1.0,1.0 L3.0,1.0 L5.0,3.0 L3.0,5.0 L1.0,5.0 Z',
+        implies: 'M1.0,1.0 L5.0,5.0',
+        iff: 'M1.0,1.0 L5.0,5.0 M1.0,5.0 L5.0,1.0',
+        empty: 'M2.5,1.0 C2.8,1.3 2.8,1.7 2.5,2.0 C2.2,2.3 2.2,2.7 2.5,3.0 C2.8,3.3 2.8,3.7 2.5,4.0 C2.2,4.3 2.2,4.7 2.5,5.0 C2.8,5.3 2.8,5.7 2.5,6.0 Z',
+        element: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 L1.0,1.0 Z', // square
+        notElement: 'M1.0,1.0 L5.0,5.0 M1.0,5.0 L5.0,1.0', // X through square
+        subset: 'M1.0,1.0 L3.0,1.0 L3.0,3.0 L1.0,3.0 Z M5.0,1.0 L7.0,1.0 L7.0,3.0 L5.0,3.0 Z',
+        superset: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z M3.0,3.0 L7.0,3.0 L7.0,5.0 L3.0,5.0 Z',
+        subsetEq: 'M1.0,1.0 L3.0,1.0 L3.0,3.0 L1.0,3.0 Z M5.0,1.0 L7.0,1.0 L7.0,3.0 L5.0,3.0 Z M3.0,3.0 L7.0,3.0 L7.0,5.0 L3.0,5.0 Z',
+        union: 'M1.0,1.0 L5.0,1.0 M1.0,5.0 L5.0,5.0',
+        intersect: 'M1.0,1.0 L5.0,5.0 M1.0,5.0 L5.0,1.0',
+        arrowRight: 'M1.0,3.0 L5.0,3.0',
+        arrowLeft: 'M5.0,3.0 L1.0,3.0',
+        arrowUp: 'M3.0,1.0 L3.0,5.0',
+        arrowDown: 'M3.0,5.0 L3.0,1.0',
+        because: 'M1.0,1.0 L3.0,3.0 L5.0,1.0',
+        therefor: 'M1.0,5.0 L3.0,3.0 L5.0,5.0',
+        barX: 'M1.5,1.0 L1.5,5.0 M3.0,1.0 L3.0,5.0 M4.5,1.0 L4.5,5.0',
+        c: 'M1.5,3.0 C2.0,2.5 2.5,2.5 3.0,3.0 C3.5,3.5 3.5,4.5 3.0,4.5 C2.5,4.5 2.0,4.0 1.5,3.5 Z',
+        real: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z M1.5,2.0 L4.5,2.0 M1.5,4.0 L4.5,4.0',
+        complex: 'M1.0,1.0 L5.0,1.0 L5.0,5.0 L1.0,5.0 Z M1.5,1.5 L4.5,1.5 M1.5,3.5 L4.5,3.5 M1.5,5.0 L4.5,5.0',
+        barSigma: 'M1.5,1.5 L1.5,4.5 L3.5,4.5 L3.5,1.5 Z M2.5,1.5 L2.5,4.5'
+      };
+
+      const pathData = templates[key];
+      if (!pathData) return null;
+
+      // Parse SVG path data into points
+      // Very basic parsing: convert to polyline points
+      const points = parseSvgPath(pathData);
+      if (points.length < 3) return null;
+
+      // Normalize
+      return normalizePath(points);
+    }
+
+    /**
+     * Very basic SVG path parser for simple paths
+     * Handles: M, L, C, Z commands
+     */
+    function parseSvgPath(pathData) {
+      const points = [];
+      let currentX = 0, currentY = 0;
+      let cmdX = 0, cmdY = 0;
+      let params = [];
+
+      // Normalize: replace commas with spaces, split on whitespace
+      const tokens = pathData.replace(/,/g, ' ').split(/\s+/);
+
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        const num = parseFloat(token);
+
+        if (isNaN(num)) {
+          // It's a command
+          if (token === 'M' || token === 'm') {
+            // Move to - set current point
+            if (params.length >= 2) {
+              currentX = params[0];
+              currentY = params[1];
+              points.push({ x: currentX, y: currentY });
+            }
+            params = [];
+          } else if (token === 'L' || token === 'l') {
+            if (params.length >= 2) {
+              currentX += params[0];
+              currentY += params[1];
+              points.push({ x: currentX, y: currentY });
+            }
+            params = [];
+          } else if (token === 'C' || token === 'c') {
+            // Cubic Bézier - take the first control point
+            if (params.length >= 2) {
+              points.push({ x: params[0], y: params[1] });
+            }
+            params = [];
+          } else if (token === 'Z' || token === 'z') {
+            // Close path - just add the first point again if needed
+            params = [];
+          } else if (token === 'H' || token === 'h') {
+            if (params.length >= 1) {
+              currentX += params[0];
+              points.push({ x: currentX, y: currentY });
+            }
+            params = [];
+          } else if (token === 'V' || token === 'v') {
+            if (params.length >= 1) {
+              currentY += params[0];
+              points.push({ x: currentX, y: currentY });
+            }
+            params = [];
+          } else if (token === 'A' || token === 'a') {
+            // Elliptical arc - approximate with points
+            if (params.length >= 2) {
+              points.push({ x: params[0], y: params[1] });
+            }
+            params = [];
+          } else if (token === 'Q' || token === 'q') {
+            // Quadratic Bézier - take the control point
+            if (params.length >= 2) {
+              points.push({ x: params[0], y: params[1] });
+            }
+            params = [];
+          }
+        } else {
+          params.push(num);
+        }
+      }
+
+      // Remove consecutive duplicates
+      const cleaned = [];
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        if (i === 0 || p.x !== cleaned[cleaned.length - 1].x || p.y !== cleaned[cleaned.length - 1].y) {
+          cleaned.push(p);
+        }
+      }
+
+      return cleaned.length > 0 ? cleaned : points;
+    }
+
+    // ============================================
+    // Symbol Selection & Display
+    // ============================================
+    function selectSymbol(key) {
+      const info = symbolDatabase[key];
+      if (!info) return;
+
+      // Update display
+      dom.unicodeOutput.textContent = info.unicode;
+      dom.latexOutput.textContent = info.latex;
+
+      // Show result section
+      dom.resultSection.classList.add('visible');
+
+      // Add to history
+      state.addToHistory(key);
+
+      // Copy to clipboard handlers
+      setupCopyButtons();
+
+      // Hide no-result
+      dom.noResult.style.display = 'none';
+    }
+
+    function showNoResult() {
+      dom.resultSection.classList.remove('visible');
+      dom.noResult.style.display = 'block';
+    }
+
+    function setupCopyButtons() {
+      // Copy Unicode
+      dom.copyUnicodeBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(dom.unicodeOutput.textContent);
+          // Visual feedback
+          const origText = dom.copyUnicodeBtn.textContent;
+          dom.copyUnicodeBtn.textContent = '✓ Copied!';
+          setTimeout(() => {
+            dom.copyUnicodeBtn.textContent = origText;
+          }, 1500);
+        } catch (err) {
+          // Fallback
+          dom.copyUnicodeBtn.textContent = '✓ Copied!';
+          setTimeout(() => {
+            dom.copyUnicodeBtn.textContent = '📋 Copy Unicode';
+          }, 1500);
+          // Fallback using textarea
+          const textarea = document.createElement('textarea');
+          textarea.value = dom.unicodeOutput.textContent;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+      };
+
+      // Copy LaTeX
+      dom.copyLatexBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(dom.latexOutput.textContent);
+          const origText = dom.copyLatexBtn.textContent;
+          dom.copyLatexBtn.textContent = '✓ Copied!';
+          setTimeout(() => {
+            dom.copyLatexBtn.textContent = origText;
+          }, 1500);
+        } catch (err) {
+          dom.copyLatexBtn.textContent = '✓ Copied!';
+          setTimeout(() => {
+            dom.copyLatexBtn.textContent = '📋 Copy LaTeX';
+          }, 1500);
+          const textarea = document.createElement('textarea');
+          textarea.value = dom.latexOutput.textContent;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+      };
+    }
+
+    // ============================================
+    // History Management
+    // ============================================
+    function renderHistory() {
+      state.renderHistory();
+    }
+
+    // ============================================
+    // Event Listeners
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize canvas
+      initCanvas();
+
+      // Type-to-symbol
+      dom.symbolNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const name = dom.symbolNameInput.value.trim().toLowerCase();
+          if (name && symbolDatabase[name]) {
+            selectSymbol(name);
+          } else {
+            showNoResult();
+          }
+        }
+      });
+
+      // Reset result when typing changes
+      dom.symbolNameInput.addEventListener('input', () => {
+        // Hide result section when user is typing
+        dom.resultSection.classList.remove('visible');
+      });
+
+      // Initialize history
+      state.init();
+      renderHistory();
+    });
+
+    // Also make symbols accessible via clicking on history items
+    document.addEventListener('click', (e) => {
+      const historyItem = e.target.closest('.history-item');
+      if (historyItem) {
+        const key = historyItem.dataset.key;
+        if (key) {
+          selectSymbol(key);
+          // Focus the typing input after selecting
+          dom.symbolNameInput.focus();
+        }
+      }
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      // Re-initialize canvas on resize
+      if (dom.drawingCtx) {
+        const canvas = dom.drawingCanvas;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = 200 * dpr;
+        canvas.height = 200 * dpr;
+        canvas.style.width = '200px';
+        canvas.style.height = '200px';
+        dom.drawingCtx.scale(dpr, dpr);
+        dom.drawingCtx.fillStyle = '#fff';
+        dom.drawingCtx.fillRect(0, 0, 200, 200);
+      }
+    });
+  </script>
+</body>
+</html>

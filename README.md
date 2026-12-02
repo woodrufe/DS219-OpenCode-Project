@@ -1,0 +1,135 @@
+Statistics and Data Science students waste time on looking up common math symbols to copy and paste them. The smallest version is one search for a symbol that returns both the symbol and the LaTeX form of that symbol.
+
+# Greek & Math Symbol Library
+
+A web tool for statistics and data science students to quickly find and copy common mathematical symbols by typing the name or drawing the symbol.
+
+---
+
+## Prerequisites
+
+- Any modern web browser (Chrome, Firefox, Safari, Edge)
+- No installation required
+- Internet connection only for first load (Google Fonts CDN)
+- No account, backend, or API keys required
+- Works offline after page loads
+
+### Containerized Deployment (Optional)
+- Docker (optional, for containerized deployment)
+- No container required for local development
+
+### Environment Variables / Settings
+- **MODEL_URL**: Not applicable — symbol recognition uses hand-crafted SVG path comparison in the browser
+  - *Default*: N/A (client-side only, no model server required)
+- **API_BASE_URL**: Not applicable (no backend)
+- The application runs entirely client-side with zero external dependencies beyond Google Fonts
+
+---
+
+## Building and Running
+
+### Without Container (Recommended / Simple)
+No build step required. The project is a single static HTML file.
+
+```bash
+# Method 1: Double-click to open
+open greek-math-symbols.html
+
+# Method 2: Serve locally with Python
+cd /path/to/project
+python -m http.server 8000
+# Then visit http://localhost:8000/greek-math-symbols.html
+
+# Method 3: Using npx serve (if Node.js installed)
+npx serve greek-math-symbols.html
+```
+
+### With Container (Docker)
+Optional Dockerfile for containerized deployment.
+
+```dockerfile
+# Dockerfile
+FROM nginx:alpine
+WORKDIR /usr/share/nginx/html
+COPY greek-math-symbols.html /usr/share/nginx/html/
+EXPOSE 80
+```
+
+Build and run with Docker:
+
+```bash
+# Build the image
+docker build -t greek-math-symbols .
+
+# Run the container
+docker run -d -p 8080:80 greek-math-symbols
+# Then visit http://localhost:8080
+```
+
+### Development
+- Edit `greek-math-symbols.html` — changes are immediate in the browser
+- No build step, no compilation, no transpilation
+- Edit and refresh the browser to see changes
+
+---
+
+## How to Use the Website
+
+### Example 1: Typing a Symbol Name
+1. Open the website in your browser
+2. **Type** `mu` (or any of: `alpha`, `pi`, `sum`, `integral`, `sigma`, `theta`, etc.) into the text input
+3. Press **Enter** or click the result
+4. The symbol **μ** appears with LaTeX code `\mu` beside it
+5. Click **"📋 Copy Unicode"** to copy the character
+6. Click **"📋 Copy LaTeX"** to copy `\mu` to your clipboard
+
+**Result:** You can now paste `μ` into your statistics document, or paste `\mu` into your Rmd file.
+
+### Example 2: Drawing a Symbol
+1. Use your mouse or finger to draw on the canvas area
+2. Draw something resembling the Greek letter or math symbol
+3. The recognition algorithm compares your drawing against the template shapes
+4. If matched, the symbol appears with its Unicode and LaTeX code
+5. Click the copy buttons as needed
+
+**Example:** Draw a shape resembling a triangle ∇ or a summation ∑, and the matching symbol appears.
+
+### Example 3: Using History
+1. After selecting a symbol, it's saved to the "Recently Used" section
+2. Click any history item to quickly reuse it
+3. History persists in localStorage across browser sessions (last 20 symbols)
+
+---
+
+## Symbol Categories Supported
+
+| Category | Symbols |
+|----------|---------|
+| Greek lowercase | α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ ς τ υ φ χ ψ ω |
+| Greek uppercase | Α Β Γ Δ Ε Ζ Η Θ Ι Κ Λ Μ Ν Ξ Ο Π Ρ Σ Τ Υ Φ Χ Ψ Ω |
+| Statistics | ∑ ∏ ∫ ∂ ∇ ∞ ∅ ∈ ∉ ⊂ ⊃ ⊆ ⊇ ∪ ∩ |
+| Logic | ∧ ∨ → ← ⇒ ⇔ ¬ ∃ ∀ |
+| Math | √ △ ⟂ ∥ ℝ ℂ → ← ↑ ↓ |
+
+---
+
+## Files in this Repository
+
+| File | Purpose |
+|------|---------|
+| `greek-math-symbols.html` | Complete web application (HTML + CSS + JS) |
+| `README.md` | This documentation |
+| `SPEC.md` | Detailed specification document |
+
+---
+
+## Technical Notes
+
+- **Zero external dependencies** — single HTML file with embedded CSS and JavaScript
+- **Google Fonts CDN** only (Merriweather + Garamond)
+- **No model server required** — all recognition is client-side path comparison
+- **localStorage** used for history persistence (last 20 symbols)
+- **Responsive design** — works mobile and desktop
+- **`prefers-reduced-motion`** respected
+- **Clipboard API** with textarea fallback for maximum compatibility
+- **No build step** — edit HTML, refresh browser
