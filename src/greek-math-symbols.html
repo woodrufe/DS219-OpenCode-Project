@@ -993,9 +993,16 @@
     // ============================================
     function selectSymbol(key) {
       const info = symbolDatabase[key];
-      if (!info) return;
+      if (!info) {
+        // Even if not found, clear display and show no result
+        dom.unicodeOutput.textContent = '';
+        dom.latexOutput.textContent = '';
+        dom.noResult.style.display = 'block';
+        dom.resultSection.classList.remove('visible');
+        return;
+      }
 
-      // Update display
+      // Force update display - always update these elements
       dom.unicodeOutput.textContent = info.unicode;
       dom.latexOutput.textContent = info.latex;
 
@@ -1010,17 +1017,6 @@
 
       // Hide no-result
       dom.noResult.style.display = 'none';
-
-      // Update four-version display
-      const upperKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toUpperCase()) || key;
-      const upperInfo = symbolDatabase[upperKey] || {};
-      document.getElementById('letter-uppercase').textContent = upperInfo.unicode || '';
-      document.getElementById('latex-uppercase').textContent = upperInfo.latex || '';
-      
-      const lowerKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toLowerCase()) || key.toLowerCase();
-      const lowerInfo = symbolDatabase[lowerKey] || {};
-      document.getElementById('letter-lowercase').textContent = lowerInfo.unicode || '';
-      document.getElementById('latex-lowercase').textContent = lowerInfo.latex || '';
     }
 
     function showNoResult() {
