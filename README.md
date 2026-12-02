@@ -63,26 +63,26 @@ npx serve src/greek-math-symbols.html
 # Opens at http://localhost:5000
 ```
 
-### With Container (Docker)
+### With Container (Podman)
 
-Optional Dockerfile for containerized local development.
+Optional Podman for containerized local development. Podman is a drop-in replacement for Docker that works similarly.
 
 ```dockerfile
-# Dockerfile
+# Dockerfile (compatible with both Docker and Podman)
 FROM nginx:alpine
 WORKDIR /usr/share/nginx/html
 COPY src/greek-math-symbols.html /usr/share/nginx/html/
 EXPOSE 80
 ```
 
-Build and run with Docker:
+Build and run with Podman:
 
 ```bash
 # Build the image
-docker build -t greek-math-symbols .
+podman build -t greek-math-symbols .
 
 # Run the container (serves on localhost:8080)
-docker run -d -p 8080:80 greek-math-symbols
+podman run -d -p 8080:80 greek-math-symbols
 # Then visit: http://localhost:8080
 ```
 
