@@ -995,36 +995,9 @@
       const info = symbolDatabase[key];
       if (!info) return;
 
-      // Update display - all four versions
-      const lowerInfo = symbolDatabase[key.toLowerCase()];
-      const upperInfo = symbolDatabase[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
-      
-      // Get uppercase and lowercase entries from database
-      const upperEntry = symbolDatabase[key] || symbolDatabase[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()] || {};
-      const lowerEntry = symbolDatabase[key.toLowerCase()] || {};
-      
-      // Update unicode and latex displays
+      // Update display
       dom.unicodeOutput.textContent = info.unicode;
       dom.latexOutput.textContent = info.latex;
-      
-      // Update uppercase display
-      const upperKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toUpperCase()) || key;
-      const upperInfo = symbolDatabase[upperKey] || {};
-      document.getElementById('letter-uppercase').textContent = upperInfo.unicode || '';
-      document.getElementById('latex-uppercase').textContent = upperInfo.latex || '';
-      
-      // Update lowercase display
-      const lowerKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toLowerCase()) || key.toLowerCase();
-      const lowerInfo = symbolDatabase[lowerKey] || {};
-      document.getElementById('letter-lowercase').textContent = lowerInfo.unicode || '';
-      document.getElementById('latex-lowercase').textContent = lowerInfo.latex || '';
-      
-      // Update unicode display
-      document.getElementById('letter-unicode').textContent = info.unicode;
-      document.getElementById('latex-unicode').textContent = info.latex;
-      
-      // Update latex display
-      document.getElementById('latex-display').textContent = info.latex;
 
       // Show result section
       dom.resultSection.classList.add('visible');
@@ -1037,6 +1010,17 @@
 
       // Hide no-result
       dom.noResult.style.display = 'none';
+
+      // Update four-version display
+      const upperKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toUpperCase()) || key;
+      const upperInfo = symbolDatabase[upperKey] || {};
+      document.getElementById('letter-uppercase').textContent = upperInfo.unicode || '';
+      document.getElementById('latex-uppercase').textContent = upperInfo.latex || '';
+      
+      const lowerKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toLowerCase()) || key.toLowerCase();
+      const lowerInfo = symbolDatabase[lowerKey] || {};
+      document.getElementById('letter-lowercase').textContent = lowerInfo.unicode || '';
+      document.getElementById('latex-lowercase').textContent = lowerInfo.latex || '';
     }
 
     function showNoResult() {
