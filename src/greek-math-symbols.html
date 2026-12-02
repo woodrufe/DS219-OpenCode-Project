@@ -239,6 +239,45 @@
       font-size: 0.75rem;
     }
 
+    .symbol-details {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .detail-card h4 {
+      font-family: 'Garamond', serif;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin: 0 0 0.5rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .letter-display {
+      font-size: 3rem;
+      font-family: 'Garamond', serif;
+      margin: 0.5rem 0;
+      display: block;
+    }
+
+    .latex-code {
+      font-size: 1rem;
+      color: var(--accent);
+      word-break: break-all;
+      display: block;
+      margin: 0.5rem 0;
+    }
+
     .history-item:hover {
       border-color: var(--accent);
       background: var(--accent-light);
@@ -278,8 +317,9 @@
         <div>
           <label style="display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem;">Or draw it:</label>
           <div class="drawing-group">
-            <canvas id="drawing-canvas" width="200" height="200"></canvas>
-            <div class="drawing-instructions">Draw with mouse or finger</div>
+            <canvas id="drawing-canvas" width="400" height="400"></canvas>
+            <div class="drawing-instructions">Draw with mouse or finger (larger canvas)</div>
+            <button id="clear-canvas" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer;">Clear</button>
           </div>
         </div>
       </div>
@@ -289,6 +329,28 @@
       <div class="symbol-display" id="symbol-display">
         <span class="unicode" id="unicode-output">α</span>
         <span class="latex" id="latex-output">\alpha</span>
+      </div>
+
+      <div class="symbol-details" id="symbol-details">
+        <div class="detail-card">
+          <h4>Uppercase</h4>
+          <div class="letter-display" id="letter-uppercase">Α</div>
+          <div class="latex-code" id="latex-uppercase">\Alpha</div>
+        </div>
+        <div class="detail-card">
+          <h4>Lowercase</h4>
+          <div class="letter-display" id="letter-lowercase">α</div>
+          <div class="latex-code" id="latex-lowercase">\alpha</div>
+        </div>
+        <div class="detail-card">
+          <h4>Unicode</h4>
+          <div class="letter-display" id="letter-unicode">α</div>
+          <div class="latex-code" id="latex-unicode">\alpha</div>
+        </div>
+        <div class="detail-card">
+          <h4>LaTeX</h4>
+          <div class="letter-display" id="latex-display">\alpha</div>
+        </div>
       </div>
 
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
@@ -502,17 +564,17 @@
 
       // Set canvas dimensions with device pixel ratio
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = 200 * dpr;
-      canvas.height = 200 * dpr;
-      canvas.style.width = '200px';
-      canvas.style.height = '200px';
+      canvas.width = 400 * dpr;
+      canvas.height = 400 * dpr;
+      canvas.style.width = '400px';
+      canvas.style.height = '400px';
 
       // Scale coordinate system
       dom.drawingCtx.scale(dpr, dpr);
 
       // Clear canvas
       dom.drawingCtx.fillStyle = '#fff';
-      dom.drawingCtx.fillRect(0, 0, 200, 200);
+      dom.drawingCtx.fillRect(0, 0, 400, 400);
 
       // Drawing state
       let isDrawing = false;
@@ -550,8 +612,8 @@
       function startDrawing(e) {
         isDrawing = true;
         const rect = canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left - 100; // center offset
-        const y = e.clientY - rect.top - 100; // center offset
+        const x = e.clientX - rect.left - 200; // center offset
+        const y = e.clientY - rect.top - 200; // center offset
         lastX = x;
         lastY = y;
         paths = [];
@@ -583,6 +645,15 @@
         if (paths.length > 0) {
           runRecognition(paths);
         }
+      }
+
+      // Clear canvas function
+      function clearCanvas() {
+        dom.drawingCtx.fillStyle = '#fff';
+        // Clear the full canvas - 400px at 1x dpr, scaled larger at higher dpr
+        const dpr = window.devicePixelRatio || 1;
+        dom.drawingCtx.fillRect(0, 0, 400 * dpr, 400 * dpr);
+        paths = [];
       }
     }
 
@@ -924,9 +995,36 @@
       const info = symbolDatabase[key];
       if (!info) return;
 
-      // Update display
+      // Update display - all four versions
+      const lowerInfo = symbolDatabase[key.toLowerCase()];
+      const upperInfo = symbolDatabase[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
+      
+      // Get uppercase and lowercase entries from database
+      const upperEntry = symbolDatabase[key] || symbolDatabase[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()] || {};
+      const lowerEntry = symbolDatabase[key.toLowerCase()] || {};
+      
+      // Update unicode and latex displays
       dom.unicodeOutput.textContent = info.unicode;
       dom.latexOutput.textContent = info.latex;
+      
+      // Update uppercase display
+      const upperKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toUpperCase()) || key;
+      const upperInfo = symbolDatabase[upperKey] || {};
+      document.getElementById('letter-uppercase').textContent = upperInfo.unicode || '';
+      document.getElementById('latex-uppercase').textContent = upperInfo.latex || '';
+      
+      // Update lowercase display
+      const lowerKey = Object.keys(symbolDatabase).find(k => symbolDatabase[k].unicode === info.unicode.toLowerCase()) || key.toLowerCase();
+      const lowerInfo = symbolDatabase[lowerKey] || {};
+      document.getElementById('letter-lowercase').textContent = lowerInfo.unicode || '';
+      document.getElementById('latex-lowercase').textContent = lowerInfo.latex || '';
+      
+      // Update unicode display
+      document.getElementById('letter-unicode').textContent = info.unicode;
+      document.getElementById('latex-unicode').textContent = info.latex;
+      
+      // Update latex display
+      document.getElementById('latex-display').textContent = info.latex;
 
       // Show result section
       dom.resultSection.classList.add('visible');
@@ -1051,6 +1149,9 @@
       }
     });
 
+    // Clear canvas button
+    document.getElementById('clear-canvas')?.addEventListener('click', clearCanvas);
+
     // Handle window resize
     window.addEventListener('resize', () => {
       // Re-initialize canvas on resize
@@ -1063,7 +1164,7 @@
         canvas.style.height = '200px';
         dom.drawingCtx.scale(dpr, dpr);
         dom.drawingCtx.fillStyle = '#fff';
-        dom.drawingCtx.fillRect(0, 0, 200, 200);
+        dom.drawingCtx.fillRect(0, 0, 400, 400);
       }
     });
   </script>

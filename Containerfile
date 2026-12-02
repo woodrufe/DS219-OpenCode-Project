@@ -7,9 +7,9 @@ FROM nginx:alpine AS builder
 # Set working directory
 WORKDIR /usr/share/nginx/html
 
-# Copy the static web application
-# The source is in src/greek-math-symbols.html at the project root
-COPY src/greek-math-symbols.html ./
+# Copy the static web application as index.html
+# This overwrites the default nginx index.html so nginx serves your page
+COPY src/greek-math-symbols.html index.html
 
 # Expose port 80 for HTTP
 EXPOSE 80
